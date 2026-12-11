@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 import random
 from typing import Any
 
@@ -82,8 +83,20 @@ MOOD_LIST = [
 @st.cache_resource(show_spinner="Loading movie catalog...")
 def get_index() -> RecommenderIndex:
     """Load movies.pkl and build the TF-IDF similarity index once."""
-    movies = load_movies_dataframe("movies.pkl")
+    movies_path = Path(__file__).resolve().parent / "movies.pkl"
+    movies = load_movies_dataframe(movies_path)
     return build_recommender_index(movies)
+
+
+def get_tmdb_key() -> str:
+    """Read optional TMDB API key from st.secrets or environment."""
+    try:
+        secret_key = st.secrets.get("TMDB_API_KEY", "")
+        if secret_key:
+            return str(secret_key)
+    except Exception:
+        pass
+    return get_tmdb_key_from_env()
 
 
 def prefetch_posters(items: list[tuple[int, str]], tmdb_key: str) -> dict[int, str | bytes]:
@@ -407,7 +420,7 @@ def home_page() -> None:
     """Main Tonight's picks view matching the mockup layout."""
     index = get_index()
     all_titles = index.movies["title"].tolist()
-    tmdb_key = get_tmdb_key_from_env()
+    tmdb_key = get_tmdb_key()
     init_state(all_titles)
 
     autocomplete_options = build_autocomplete_options(all_titles)
@@ -568,7 +581,7 @@ def discover_page() -> None:
     """Browse and select movies from a responsive poster grid, with instant details & 5 recommendations."""
     index = get_index()
     all_titles = index.movies["title"].tolist()
-    tmdb_key = get_tmdb_key_from_env()
+    tmdb_key = get_tmdb_key()
     init_state(all_titles)
 
     st.title("Discover")
@@ -734,7 +747,7 @@ def watchlist_page() -> None:
     """Saved watchlist movies."""
     index = get_index()
     all_titles = index.movies["title"].tolist()
-    tmdb_key = get_tmdb_key_from_env()
+    tmdb_key = get_tmdb_key()
     init_state(all_titles)
 
     st.title("Watchlist")
@@ -765,7 +778,7 @@ def history_page() -> None:
     """Recently explored movies."""
     index = get_index()
     all_titles = index.movies["title"].tolist()
-    tmdb_key = get_tmdb_key_from_env()
+    tmdb_key = get_tmdb_key()
     init_state(all_titles)
 
     st.title("History")

@@ -87,8 +87,8 @@ def make_fallback_poster(title: str, width: int = 400, height: int = 600) -> byt
         font_title = ImageFont.truetype("arial.ttf", 28)
         font_sub = ImageFont.truetype("arial.ttf", 14)
     except OSError:
-        font_title = ImageFont.load_default()
-        font_sub = ImageFont.load_default()
+        font_title = ImageFont.load_default(size=28)
+        font_sub = ImageFont.load_default(size=14)
 
     wrapped = textwrap.wrap(title, width=18)[:4]
     line_height = 36
