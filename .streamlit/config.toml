@@ -1,0 +1,34 @@
+# Dark midnight & warm amber theme matching user mockup
+
+[theme]
+base = "dark"
+primaryColor = "#E5A93C"
+backgroundColor = "#0B0E14"
+secondaryBackgroundColor = "#141A24"
+codeBackgroundColor = "#1C2331"
+textColor = "#F8FAFC"
+linkColor = "#F5B841"
+borderColor = "#232B3B"
+grayColor = "#94A3B8"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["30px", "22px", "18px", "15px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "2.5rem"
+
+[theme.sidebar]
+backgroundColor = "#080A0F"
+secondaryBackgroundColor = "#141A24"
+codeBackgroundColor = "#1C2331"
+textColor = "#F8FAFC"
+borderColor = "#1B2230"
+primaryColor = "#E5A93C"
+linkColor = "#F5B841"
